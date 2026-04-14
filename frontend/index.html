@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cloud-AI Allocator</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/dashboard.css" />
+  <link rel="stylesheet" href="styles/server-grid.css" />
+</head>
+<body>
+
+  <!-- GLOBAL TOP BAR -->
+  <header id="metrics-bar" class="metrics-bar">
+    <div class="logo">Cloud-AI Simulator</div>
+    <div class="metrics-group">
+      <div class="metric-item">
+        <span class="metric-label">TASKS PROCESSED</span>
+        <span class="metric-value font-mono" id="metric-tasks-processed">0</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">POOL UTILIZATION</span>
+        <span class="metric-value font-mono" id="metric-pool-util">0% / 0%</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">WINNING ALGO</span>
+        <span class="metric-value font-mono highlight-green" id="metric-winning-algo">N/A</span>
+      </div>
+    </div>
+    <div id="ws-status" class="ws-status disconnected">Reconnecting...</div>
+  </header>
+
+  <!-- 3-COLUMN LAYOUT -->
+  <main class="dashboard">
+    
+    <!-- LEFT: Tasks (25%) -->
+    <section class="panel-left">
+      <div class="panel-header">
+        <h2>Task Submission</h2>
+        <span class="shortcut-hint">Press S to focus</span>
+      </div>
+      
+      <form id="task-form" class="task-form">
+        <div class="form-group">
+          <label>Task Name</label>
+          <input type="text" id="task-name" placeholder="e.g. Web Worker" required autocomplete="off" />
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label>CPU (Cores)</label>
+            <input type="number" id="task-cpu" min="0.5" max="32" step="0.5" value="1.0" required />
+          </div>
+          <div class="form-group">
+            <label>RAM (GB)</label>
+            <select id="task-ram">
+              <option value="0.5">0.5 GB</option>
+              <option value="1" selected>1 GB</option>
+              <option value="2">2 GB</option>
+              <option value="4">4 GB</option>
+              <option value="8">8 GB</option>
+              <option value="16">16 GB</option>
+              <option value="32">32 GB</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Priority (1-Lo to 5-Crit)</label>
+          <div class="slider-wrapper">
+            <input type="range" id="task-priority" min="1" max="5" value="3" />
+            <span id="priority-val" class="font-mono">3</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Task Type</label>
+          <div class="segmented-control" id="task-type">
+            <button type="button" class="segment active" data-val="web">Web</button>
+            <button type="button" class="segment" data-val="batch">Batch</button>
+            <button type="button" class="segment" data-val="ml">ML</button>
+            <button type="button" class="segment" data-val="database">DB</button>
+            <button type="button" class="segment" data-val="streaming">Stream</button>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button type="submit" class="btn-primary">Submit Task <span class="key-hint">↵</span></button>
+          <button type="button" id="btn-stress" class="btn-secondary">Stress Test <span class="key-hint">Space</span></button>
+        </div>
+      </form>
+
+      <div class="panel-header mt-lg">
+        <h2>Pending Queue</h2>
+        <span class="count-badge" id="queue-count">0</span>
+      </div>
+      <div id="queue-container" class="queue-container scrollable">
+        <!-- Queue items injected here -->
+        <div class="empty-state">Queue is empty</div>
+      </div>
+    </section>
+
+    <!-- CENTER: Servers (50%) -->
+    <section class="panel-center">
+      <div class="panel-header space-between">
+        <h2>Server Pool</h2>
+        <button id="btn-reset" class="btn-danger btn-sm">Reset Pool <span class="key-hint">R</span></button>
+      </div>
+      
+      <div id="server-grid" class="server-grid scrollable">
+        <!-- ServerCard items injected here -->
+      </div>
+    </section>
+
+    <!-- RIGHT: Algorithms & Advisor (25%) -->
+    <section class="panel-right">
+      <div class="panel-header space-between">
+        <h2>Algorithms</h2>
+        <button id="btn-replay" class="btn-primary btn-sm">Replay History</button>
+      </div>
+
+      <div class="algo-cards" id="algo-cards">
+        <!-- Algo panels injected here -->
+      </div>
+
+      <div class="chart-container mt-md">
+        <h3>Efficiency History (Last 5)</h3>
+        <canvas id="efficiency-chart" width="400" height="150"></canvas>
+      </div>
+
+      <div class="panel-header mt-lg">
+        <h2>AI Advisor</h2>
+        <span id="advisor-status" class="status-indicator"></span>
+      </div>
+
+      <div class="advisor-box">
+        <h4 id="advisor-recommendation">Waiting for batch...</h4>
+        <div class="confidence-bar-container">
+          <div id="advisor-confidence-fill" class="confidence-bar-fill" style="width: 0%"></div>
+        </div>
+        <p id="advisor-reasoning" class="advisor-text">AI is observing the queue format.</p>
+        
+        <div id="advisor-flags" class="advisor-flags">
+          <!-- Flag chips injected here -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="shortcuts-legend">
+    [S] Focus Input &nbsp;&nbsp; [Enter] Submit &nbsp;&nbsp; [Space] Stress &nbsp;&nbsp; [R] Reset
+  </div>
+
+  <!-- Components & Scripts -->
+  <script src="components/ServerCard.js"></script>
+  <script src="components/TaskQueue.js"></script>
+  <script src="components/AlgoPanel.js"></script>
+  <script src="components/MetricsBar.js"></script>
+  
+  <script src="scripts/state.js"></script>
+  <script src="scripts/charts.js"></script>
+  <script src="scripts/taskSubmitter.js"></script>
+  <script src="scripts/renderer.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>

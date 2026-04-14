@@ -1,0 +1,98 @@
+[
+  {
+    "id": "srv-001",
+    "name": "srv-us-east-01",
+    "totalCPU": 16,
+    "totalRAM": 64,
+    "usedCPU": 6.5,
+    "usedRAM": 24,
+    "status": "busy",
+    "assignedTaskIds": [],
+    "region": "us-east",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  },
+  {
+    "id": "srv-002",
+    "name": "srv-us-east-02",
+    "totalCPU": 16,
+    "totalRAM": 64,
+    "usedCPU": 9.6,
+    "usedRAM": 38,
+    "status": "busy",
+    "assignedTaskIds": [],
+    "region": "us-east",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  },
+  {
+    "id": "srv-003",
+    "name": "srv-us-east-03",
+    "totalCPU": 8,
+    "totalRAM": 32,
+    "usedCPU": 2.0,
+    "usedRAM": 8,
+    "status": "busy",
+    "assignedTaskIds": [],
+    "region": "us-east",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  },
+  {
+    "id": "srv-004",
+    "name": "srv-eu-west-01",
+    "totalCPU": 8,
+    "totalRAM": 32,
+    "usedCPU": 0,
+    "usedRAM": 0,
+    "status": "idle",
+    "assignedTaskIds": [],
+    "region": "eu-west",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  },
+  {
+    "id": "srv-005",
+    "name": "srv-eu-west-02",
+    "totalCPU": 8,
+    "totalRAM": 32,
+    "usedCPU": 1.0,
+    "usedRAM": 4,
+    "status": "busy",
+    "assignedTaskIds": [],
+    "region": "eu-west",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  },
+  {
+    "id": "srv-006",
+    "name": "srv-ap-south-01",
+    "totalCPU": 4,
+    "totalRAM": 16,
+    "usedCPU": 0,
+    "usedRAM": 0,
+    "status": "idle",
+    "assignedTaskIds": [],
+    "region": "ap-south",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  },
+  {
+    "id": "srv-007",
+    "name": "srv-us-east-04",
+    "totalCPU": 4,
+    "totalRAM": 16,
+    "usedCPU": 0.5,
+    "usedRAM": 1,
+    "status": "busy",
+    "assignedTaskIds": [],
+    "region": "us-east",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  },
+  {
+    "id": "srv-008",
+    "name": "srv-eu-west-03",
+    "totalCPU": 2,
+    "totalRAM": 8,
+    "usedCPU": 0,
+    "usedRAM": 0,
+    "status": "idle",
+    "assignedTaskIds": [],
+    "region": "eu-west",
+    "lastUpdated": "2026-04-14T10:00:00.000Z"
+  }
+]

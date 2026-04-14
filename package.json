@@ -1,0 +1,29 @@
+{
+  "name": "cloud-ai",
+  "version": "1.0.0",
+  "description": "Cloud AI task scheduler with greedy, bin-packing, and genetic algorithms",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "test": "jest --testPathPattern=tests/"
+  },
+  "keywords": [
+    "load-balancing",
+    "task-scheduling",
+    "cloud",
+    "ai"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2",
+    "supertest": "^7.2.2"
+  }
+}

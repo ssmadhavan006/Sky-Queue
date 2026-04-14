@@ -1,0 +1,208 @@
+:root {
+  /* Core Colors */
+  --bg-base: #0A0C10;
+  --bg-panel: #11141A;
+  --bg-card: #1C2029;
+  --bg-input: #252A36;
+  
+  --text-primary: #EEF2F6;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  
+  /* Neon Utility Colors */
+  --color-emerald-light: #34D399;
+  --color-emerald: #10B981;
+  --color-emerald-dark: #047857;
+  
+  --color-amber-light: #FBBF24;
+  --color-amber: #F59E0B;
+  --color-amber-dark: #B45309;
+  
+  --color-rose-light: #FB7185;
+  --color-rose: #F43F5E;
+  --color-rose-dark: #BE123C;
+
+  --color-blue: #3B82F6;
+  --color-indigo: #6366F1;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+h2, h3, h4 {
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+h2 { font-size: 1.1rem; }
+h3 { font-size: 0.95rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.mt-md { margin-top: var(--spacing-md); }
+.mt-lg { margin-top: var(--spacing-lg); }
+
+/* Scrollbars */
+.scrollable {
+  overflow-y: auto;
+}
+.scrollable::-webkit-scrollbar {
+  width: 6px;
+}
+.scrollable::-webkit-scrollbar-track {
+  background: var(--bg-panel);
+}
+.scrollable::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 4px;
+}
+
+/* Forms & Inputs */
+input, select {
+  background-color: var(--bg-input);
+  border: 1px solid #333A4A;
+  color: var(--text-primary);
+  border-radius: var(--border-radius-sm);
+  padding: var(--spacing-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--color-blue);
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-primary {
+  background-color: var(--color-blue);
+  color: white;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+.btn-primary:hover { background-color: #2563EB; }
+
+.btn-secondary {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  border: 1px solid #333A4A;
+}
+.btn-secondary:hover { background-color: #333A4A; }
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--color-rose-light);
+  border: 1px solid var(--color-rose-dark);
+}
+.btn-danger:hover {
+  background-color: var(--color-rose-dark);
+  color: white;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+}
+
+/* Segmented Control */
+.segmented-control {
+  display: flex;
+  background: var(--bg-input);
+  padding: 2px;
+  border-radius: var(--border-radius-sm);
+}
+.segmented-control .segment {
+  flex: 1;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  padding: 6px 0;
+  border-radius: 2px;
+}
+.segmented-control .segment.active {
+  background: var(--bg-panel);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Shortcuts legend */
+.shortcuts-legend {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  background: var(--bg-card);
+  padding: 4px 12px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  border-top-left-radius: var(--border-radius-md);
+  border-top: 1px solid #333A4A;
+  border-left: 1px solid #333A4A;
+}
+
+.key-hint {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  margin-left: 6px;
+  color: var(--text-secondary);
+}

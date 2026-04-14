@@ -1,0 +1,92 @@
+[
+  {
+    "templateId": "tmpl-001",
+    "name": "Web Server",
+    "type": "web",
+    "requiredCPU": 0.5,
+    "requiredRAM": 1,
+    "priority": 2,
+    "description": "Lightweight HTTP server handling low-to-medium request volume"
+  },
+  {
+    "templateId": "tmpl-002",
+    "name": "Data Pipeline Batch Job",
+    "type": "batch",
+    "requiredCPU": 4,
+    "requiredRAM": 8,
+    "priority": 3,
+    "description": "ETL pipeline processing large datasets in scheduled batches"
+  },
+  {
+    "templateId": "tmpl-003",
+    "name": "ML Training Run",
+    "type": "ml",
+    "requiredCPU": 8,
+    "requiredRAM": 32,
+    "priority": 4,
+    "description": "Full model training job requiring dedicated compute for hours"
+  },
+  {
+    "templateId": "tmpl-004",
+    "name": "Lightweight Cron Job",
+    "type": "batch",
+    "requiredCPU": 0.1,
+    "requiredRAM": 0.25,
+    "priority": 1,
+    "description": "Scheduled maintenance task with minimal resource footprint"
+  },
+  {
+    "templateId": "tmpl-005",
+    "name": "Database Replica Sync",
+    "type": "database",
+    "requiredCPU": 2,
+    "requiredRAM": 8,
+    "priority": 5,
+    "description": "Critical replication job keeping read replicas in sync"
+  },
+  {
+    "templateId": "tmpl-006",
+    "name": "Real-Time Event Stream",
+    "type": "streaming",
+    "requiredCPU": 1.5,
+    "requiredRAM": 4,
+    "priority": 4,
+    "description": "Continuous stream processor for high-volume event ingestion"
+  },
+  {
+    "templateId": "tmpl-007",
+    "name": "ML Inference API",
+    "type": "ml",
+    "requiredCPU": 2,
+    "requiredRAM": 8,
+    "priority": 3,
+    "description": "Serves predictions from a pre-trained model via REST endpoint"
+  },
+  {
+    "templateId": "tmpl-008",
+    "name": "Log Aggregator",
+    "type": "batch",
+    "requiredCPU": 0.5,
+    "requiredRAM": 2,
+    "priority": 2,
+    "description": "Collects and compresses log files from distributed services"
+  },
+  {
+    "templateId": "tmpl-009",
+    "name": "Database Write-Intensive Workload",
+    "type": "database",
+    "requiredCPU": 4,
+    "requiredRAM": 16,
+    "priority": 5,
+    "description": "High-throughput OLTP workload with heavy concurrent writes"
+  },
+  {
+    "templateId": "tmpl-010",
+    "name": "Video Transcoding Job",
+    "type": "batch",
+    "requiredCPU": 6,
+    "requiredRAM": 12,
+    "priority": 3,
+    "description": "CPU-intensive media processing converting raw video to multiple resolutions"
+  }
+]
