@@ -35,11 +35,18 @@
     <div id="ws-status" class="ws-status disconnected">Reconnecting...</div>
   </header>
 
+  <!-- NAVIGATION TABS -->
+  <nav id="top-nav" class="top-nav">
+    <button class="nav-tab active" data-target="tab-tasks">Tasks & Queue</button>
+    <button class="nav-tab" data-target="tab-servers">Server Pool</button>
+    <button class="nav-tab" data-target="tab-analytics">Analytics & AI</button>
+  </nav>
+
   <!-- 3-COLUMN LAYOUT -->
   <main class="dashboard">
     
-    <!-- LEFT: Tasks (25%) -->
-    <section class="panel-left">
+    <!-- LEFT: Tasks -->
+    <section id="tab-tasks" class="panel-left tab-content active">
       <div class="panel-header">
         <h2>Task Submission</h2>
         <span class="shortcut-hint">Press S to focus</span>
@@ -105,8 +112,8 @@
       </div>
     </section>
 
-    <!-- CENTER: Servers (50%) -->
-    <section class="panel-center">
+    <!-- CENTER: Servers -->
+    <section id="tab-servers" class="panel-center tab-content">
       <div class="panel-header space-between">
         <h2>Server Pool</h2>
         <button id="btn-reset" class="btn-danger btn-sm">Reset Pool <span class="key-hint">R</span></button>
@@ -117,8 +124,8 @@
       </div>
     </section>
 
-    <!-- RIGHT: Algorithms & Advisor (25%) -->
-    <section class="panel-right">
+    <!-- RIGHT: Algorithms & Advisor -->
+    <section id="tab-analytics" class="panel-right tab-content">
       <div class="panel-header space-between">
         <h2>Algorithms</h2>
         <button id="btn-replay" class="btn-primary btn-sm">Replay History</button>
@@ -167,6 +174,7 @@
   <script src="scripts/charts.js"></script>
   <script src="scripts/taskSubmitter.js"></script>
   <script src="scripts/renderer.js"></script>
+  <script src="scripts/navigation.js"></script>
   <script src="scripts/main.js"></script>
 </body>
 </html>
